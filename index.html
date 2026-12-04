@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA HIJAB — Modern Modesty, Timeless Quality</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Heading Elegan) & Plus Jakarta Sans (Body Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Warna Brand Hijau & Putih -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            dark: '#14532D',
+                            medium: '#2D6A4F',
+                            light: '#40916C',
+                        },
+                        sage: {
+                            DEFAULT: '#E8F3EE',
+                            soft: '#F4F9F6',
+                            mint: '#D8F3DC',
+                            border: '#B7E4C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-forest font-sans antialiased selection:bg-forest selection:text-white">
+
+    <!-- 1. ANNOUNCEMENT BAR (BACKGROUND HIJAU TUA, TEKS PUTIH) -->
+    <div class="bg-forest text-white text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
+        <p class="font-normal">
+            Gratis Ongkir ke Seluruh Indonesia untuk Pembelian Pertama <span class="mx-2 text-sage-border">|</span> <span class="italic font-serif text-base">Modern Modesty, Timeless Quality.</span>
+        </p>
+    </div>
+
+    <!-- 1. BAGIAN NAVIGASI & HEADER (STICKY) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sage-border/60 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Tombol Hamburger Mobile -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="p-2.5 rounded-xl text-forest hover:bg-sage transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Logo Brand -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#beranda" class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.22em] text-forest flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest-medium inline-block"></span>
+                        AURA HIJAB
+                    </a>
+                </div>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                    <a href="#beranda" class="text-forest hover:text-forest-light transition py-2">Beranda</a>
+                    <a href="#koleksi" class="text-forest hover:text-forest-light transition py-2">Koleksi</a>
+                    <a href="#tentang-kami" class="text-forest hover:text-forest-light transition py-2">Tentang Kami</a>
+                    <a href="#panduan-bahan" class="text-forest hover:text-forest-light transition py-2">Panduan Bahan</a>
+                    <a href="#kontak" class="text-forest hover:text-forest-light transition py-2">Kontak</a>
+                </nav>
+
+                <!-- Tombol Keranjang Belanja dengan Badge Angka -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleCart()" aria-label="Buka Keranjang Belanja" class="relative p-2.5 rounded-full bg-sage-soft hover:bg-sage text-forest transition border border-sage-border/50">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-forest text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-sage-border/50 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+            <a href="#beranda" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-forest hover:bg-sage transition">Beranda</a>
+            <a href="#koleksi" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-forest hover:bg-sage transition">Koleksi</a>
+            <a href="#tentang-kami" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-forest hover:bg-sage transition">Tentang Kami</a>
+            <a href="#panduan-bahan" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-forest hover:bg-sage transition">Panduan Bahan</a>
+            <a href="#kontak" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-medium text-forest hover:bg-sage transition">Kontak</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO BANNER (BERANDA) -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-sage-soft via-white to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Kiri: Copywriting Utama -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage border border-sage-border text-forest text-xs font-semibold tracking-widest uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-forest-medium"></span>
+                        Koleksi Eksklusif 2026
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-forest leading-[1.12]">
+                        Keanggunan Modern di Setiap Helai.
+                    </h1>
+                    <p class="text-forest/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
+                        Temukan koleksi hijab dan busana muslim berbahan premium yang dirancang lembut, sejuk, dan mudah dibentuk untuk menemani kepercayaan dirimu sepanjang hari.
+                    </p>
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#koleksi" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-forest text-white text-sm font-semibold tracking-wide hover:bg-forest-medium transition duration-300 shadow-md shadow-forest/15">
+                            Belanja Koleksi Terbaru
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                        <a href="#tentang-kami" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full bg-white border border-forest/25 text-forest text-sm font-semibold hover:bg-sage transition">
+                            Tentang Aura Hijab
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Visual Hijab Modern Bernuansa Hijau & Putih dengan Frame Estetis -->
+                <div class="lg:col-span-6">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Aksen Bingkai Dekoratif -->
+                        <div class="absolute -inset-3 rounded-[2rem] bg-sage border border-sage-border/70 -rotate-2"></div>
+                        
+                        <div class="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl bg-sage border-4 border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.src='https://placehold.co/800x1000/E8F3EE/1B4332?text=AURA+HIJAB+Modern+Modesty'"
+                                alt="Visual Koleksi Hijab Premium Aura Hijab" 
+                                class="w-full h-full object-cover object-center hover:scale-105 transition duration-700"
+                            >
+                            <!-- Overlay Gradient Lembut Hijau -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest/30 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Badge Kualitas Premium -->
+                        <div class="flex items-center gap-3.5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-sage-border absolute -bottom-5 left-4 sm:-left-6 max-w-xs">
+                            <div class="w-12 h-12 rounded-xl bg-forest text-white flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-serif text-lg font-bold text-forest leading-tight">Kualitas Terjamin</p>
+                                <p class="text-xs text-forest/75 mt-0.5">Serat Sejuk, Lembut & Tegak di Dahi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATEGORI PRODUK UNGGULAN (KOLEKSI) -->
+    <section id="koleksi" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span class="text-xs font-bold tracking-[0.22em] text-forest-medium uppercase">Katalog Eksklusif</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest">
+                Koleksi Pilihan Kami
+            </h2>
+            <div class="w-16 h-0.5 bg-forest-medium mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Card 1 — Hijab Segi Empat (Signature Voal) -->
+            <div class="group bg-white rounded-2xl overflow-hidden border border-sage-border/80 shadow-sm hover:shadow-xl hover:border-forest-light transition duration-300 flex flex-col">
+                <div class="relative aspect-[4/4] overflow-hidden bg-sage-soft">
+                    <img 
+                        src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.src='https://placehold.co/600x600/E8F3EE/1B4332?text=Signature+Voal'"
+                        alt="Hijab Segi Empat (Signature Voal)" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    >
+                    <span class="absolute top-4 left-4 bg-forest text-white text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm">
+                        Best Seller
+                    </span>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2.5">
+                        <h3 class="font-serif text-2xl font-bold text-forest">
+                            Hijab Segi Empat (Signature Voal)
+                        </h3>
+                        <p class="text-sm text-forest/80 leading-relaxed">
+                            Tekstur lembut dengan serat kain rapat yang tegak sempurna di dahi, anti-kusut, dan nyaman dipakai seharian.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sage-border/50 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-wider text-forest/60 font-medium">Harga</span>
+                            <span class="text-base font-bold text-forest">Rp 129.000</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button 
+                                onclick="openProductModal('Hijab Segi Empat (Signature Voal)', 'Rp 129.000', 129000, 'Tekstur lembut dengan serat kain rapat yang tegak sempurna di dahi, anti-kusut, dan nyaman dipakai seharian. Ukuran 115 x 115 cm dengan detail laser cut rapi.', 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=80')" 
+                                class="py-2.5 px-3 rounded-xl border border-forest/25 text-forest text-xs font-semibold hover:bg-sage transition text-center"
+                            >
+                                Lihat Detail
+                            </button>
+                            <button 
+                                onclick="quickAddToCart('Hijab Segi Empat (Signature Voal)', 129000, 'Emerald Forest')" 
+                                class="py-2.5 px-3 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-medium transition text-center"
+                            >
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 — Pashmina Premium -->
+            <div class="group bg-white rounded-2xl overflow-hidden border border-sage-border/80 shadow-sm hover:shadow-xl hover:border-forest-light transition duration-300 flex flex-col">
+                <div class="relative aspect-[4/4] overflow-hidden bg-sage-soft">
+                    <img 
+                        src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.src='https://placehold.co/600x600/D8F3DC/1B4332?text=Pashmina+Premium'"
+                        alt="Pashmina Premium" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    >
+                    <span class="absolute top-4 left-4 bg-white/95 text-forest border border-sage-border text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                        Silk & Ceruty Series
+                    </span>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2.5">
+                        <h3 class="font-serif text-2xl font-bold text-forest">
+                            Pashmina Premium
+                        </h3>
+                        <p class="text-sm text-forest/80 leading-relaxed">
+                            Potongan <span class="italic">flowy</span> dengan kilau alami yang mewah dan jatuh anggun, ideal untuk tampilan kasual maupun formal.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sage-border/50 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-wider text-forest/60 font-medium">Harga</span>
+                            <span class="text-base font-bold text-forest">Rp 159.000</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button 
+                                onclick="openProductModal('Pashmina Premium', 'Rp 159.000', 159000, 'Potongan flowy dengan kilau alami yang mewah dan jatuh anggun, ideal untuk tampilan kasual maupun formal. Ukuran 180 x 75 cm dengan jahit tepi halus.', 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80')" 
+                                class="py-2.5 px-3 rounded-xl border border-forest/25 text-forest text-xs font-semibold hover:bg-sage transition text-center"
+                            >
+                                Lihat Detail
+                            </button>
+                            <button 
+                                onclick="quickAddToCart('Pashmina Premium', 159000, 'Soft Sage')" 
+                                class="py-2.5 px-3 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-medium transition text-center"
+                            >
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 — Modest Wear & Busana Muslim -->
+            <div class="group bg-white rounded-2xl overflow-hidden border border-sage-border/80 shadow-sm hover:shadow-xl hover:border-forest-light transition duration-300 flex flex-col">
+                <div class="relative aspect-[4/4] overflow-hidden bg-sage-soft">
+                    <img 
+                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.src='https://placehold.co/600x600/E8F3EE/1B4332?text=Modest+Wear'"
+                        alt="Modest Wear & Busana Muslim" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    >
+                    <span class="absolute top-4 left-4 bg-forest text-white text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm">
+                        New Arrival
+                    </span>
+                </div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2.5">
+                        <h3 class="font-serif text-2xl font-bold text-forest">
+                            Modest Wear & Busana Muslim
+                        </h3>
+                        <p class="text-sm text-forest/80 leading-relaxed">
+                            Siluet modern minimalis dengan potongan <span class="italic">cutting</span> yang rapi dan bahan <span class="italic">breathable</span> yang tidak menerawang.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-sage-border/50 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-wider text-forest/60 font-medium">Harga</span>
+                            <span class="text-base font-bold text-forest">Rp 349.000</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button 
+                                onclick="openProductModal('Modest Wear & Busana Muslim', 'Rp 349.000', 349000, 'Siluet modern minimalis dengan potongan cutting yang rapi dan bahan breathable yang tidak menerawang. Tersedia dalam ukuran S, M, L, dan XL.', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80')" 
+                                class="py-2.5 px-3 rounded-xl border border-forest/25 text-forest text-xs font-semibold hover:bg-sage transition text-center"
+                            >
+                                Lihat Detail
+                            </button>
+                            <button 
+                                onclick="quickAddToCart('Modest Wear & Busana Muslim', 349000, 'Pure Ivory White')" 
+                                class="py-2.5 px-3 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-medium transition text-center"
+                            >
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. CERITA BRAND (TENTANG KAMI) -->
+    <section id="tentang-kami" class="py-20 sm:py-24 bg-sage border-y border-sage-border/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Visual Kiri -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-lg bg-white border-4 border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/600x800/FFFFFF/1B4332?text=Aura+Hijab+Atelier'"
+                                alt="Cerita Brand Aura Hijab" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="bg-forest text-white p-6 rounded-2xl shadow-xl max-w-[245px] -mt-12 ml-auto mr-4 relative z-10 border border-forest-light/40">
+                            <p class="font-serif italic text-xl leading-snug text-sage-mint">“Modern Modesty, Timeless Quality.”</p>
+                            <p class="text-[11px] uppercase tracking-widest text-white/75 mt-2">— Aura Hijab Atelier</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Narasi Kanan -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-xs font-bold tracking-[0.22em] text-forest-medium uppercase">Tentang Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest leading-tight">
+                        Lebih dari Sekadar Busana
+                    </h2>
+                    <div class="w-14 h-0.5 bg-forest-medium rounded-full"></div>
+                    <p class="text-forest/85 text-base sm:text-lg leading-relaxed font-normal">
+                        <strong class="font-bold text-forest">Aura Hijab</strong> lahir dari keyakinan bahwa wanita muslimah modern berhak mendapatkan busana yang tidak hanya indah dipandang, tetapi juga terasa nyaman di kulit. Kami menyeleksi setiap gulungan kain dengan standar kualitas tinggi dan memadukannya dengan desain kontemporer yang <span class="italic">timeless</span>. Bersama Aura Hijab, tampil rapi, sopan, dan berkelas menjadi jauh lebih mudah.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-4 pt-5 border-t border-forest/15">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-forest">100%</p>
+                            <p class="text-xs text-forest/75 mt-1">Serat Kain Terkurasi</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-forest">25+</p>
+                            <p class="text-xs text-forest/75 mt-1">Warna Eksklusif</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-forest">4.9/5</p>
+                            <p class="text-xs text-forest/75 mt-1">Rating Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KEUNGGULAN PRODUK (STANDAR KUALITAS) -->
+    <section class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span class="text-xs font-bold tracking-[0.22em] text-forest-medium uppercase">Keunggulan Produk</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest">
+                Standar Kualitas Aura Hijab
+            </h2>
+            <div class="w-16 h-0.5 bg-forest-medium mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Poin 1 — Kain Premium Terkurasi -->
+            <div class="bg-sage-soft/70 p-8 rounded-2xl border border-sage-border/80 hover:bg-white hover:shadow-lg transition duration-300">
+                <div class="w-14 h-14 rounded-2xl bg-forest text-white flex items-center justify-center mb-6 shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>
+                    </svg>
+                </div>
+                <span class="text-xs font-bold text-forest-medium tracking-widest uppercase">01</span>
+                <h3 class="font-serif text-2xl font-bold text-forest mt-1 mb-3">
+                    Kain Premium Terkurasi
+                </h3>
+                <p class="text-sm text-forest/80 leading-relaxed">
+                    Menggunakan serat pilihan yang sejuk, menyerap keringat, dan terasa ringan saat dikenakan.
+                </p>
+            </div>
+
+            <!-- Poin 2 — Jahitan Tepi Rapi (Laser Cut & Edge Stitch) -->
+            <div class="bg-sage-soft/70 p-8 rounded-2xl border border-sage-border/80 hover:bg-white hover:shadow-lg transition duration-300">
+                <div class="w-14 h-14 rounded-2xl bg-forest text-white flex items-center justify-center mb-6 shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m7.848 8.25 1.536.887M7.848 8.25a3 3 0 1 1-5.196-3 3 3 0 0 1 5.196 3Zm1.536.887a2.165 2.165 0 0 1 1.083 1.839c.005.351.054.695.14 1.024M9.384 9.137l2.077 1.199M7.848 15.75l1.536-.887m-1.536.887a3 3 0 1 1-5.196 3 3 3 0 0 1 5.196-3Zm1.536-.887a2.165 2.165 0 0 0 1.083-1.838c.005-.352.054-.695.14-1.025m-1.223 2.863 2.077-1.199m0-3.328a4.323 4.323 0 0 1 2.068-1.379l5.325-1.628a4.5 4.5 0 0 1 2.48-.044l.803.215-7.794 4.5m-2.882-1.664A4.331 4.331 0 0 0 10.607 12m3.736 0 7.794 4.5-.802.215a4.5 4.5 0 0 1-2.48-.043l-5.326-1.629a4.324 4.324 0 0 1-2.068-1.379M14.343 12l-2.882 1.664"/>
+                    </svg>
+                </div>
+                <span class="text-xs font-bold text-forest-medium tracking-widest uppercase">02</span>
+                <h3 class="font-serif text-2xl font-bold text-forest mt-1 mb-3">
+                    Jahitan Tepi Rapi <span class="block text-base font-medium italic text-forest-medium">(Laser Cut & Edge Stitch)</span>
+                </h3>
+                <p class="text-sm text-forest/80 leading-relaxed">
+                    Dikerjakan dengan ketelitian tinggi untuk memastikan ketahanan produk dan tampilan yang bersih.
+                </p>
+            </div>
+
+            <!-- Poin 3 — Palet Warna Eksklusif -->
+            <div class="bg-sage-soft/70 p-8 rounded-2xl border border-sage-border/80 hover:bg-white hover:shadow-lg transition duration-300">
+                <div class="w-14 h-14 rounded-2xl bg-forest text-white flex items-center justify-center mb-6 shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z"/>
+                    </svg>
+                </div>
+                <span class="text-xs font-bold text-forest-medium tracking-widest uppercase">03</span>
+                <h3 class="font-serif text-2xl font-bold text-forest mt-1 mb-3">
+                    Palet Warna Eksklusif
+                </h3>
+                <p class="text-sm text-forest/80 leading-relaxed">
+                    Pilihan warna <span class="italic">earth-tone</span> hingga pastel modern yang dirancang untuk mencerahkan warna kulit dan mudah dipadupadankan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PANDUAN PERAWATAN (PANDUAN BAHAN) -->
+    <section id="panduan-bahan" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="bg-sage-soft rounded-3xl p-8 sm:p-12 lg:p-14 border border-sage-border shadow-sm">
+            <div class="max-w-3xl mx-auto text-center space-y-5">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest text-white mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+                    </svg>
+                </div>
+                <span class="block text-xs font-bold tracking-[0.22em] text-forest-medium uppercase">Panduan Bahan & Perawatan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
+                    Merawat Keindahan Hijabmu
+                </h2>
+                <p class="text-forest/85 text-base sm:text-lg leading-relaxed font-normal">
+                    Untuk menjaga kelembutan serat dan kualitas warna produk Aura Hijab, cuci secara lembut menggunakan tangan dengan deterjen cair, hindari pemutih, jemur di tempat teduh, dan setrika dengan suhu rendah.
+                </p>
+
+                <!-- 4 Ikon Visual Langkah Perawatan -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+                    <!-- Cuci Tangan -->
+                    <div class="p-4 rounded-2xl bg-white border border-sage-border/70 text-center space-y-2 shadow-2xs">
+                        <div class="w-10 h-10 rounded-full bg-sage text-forest flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1.575 1.575 0 1 0-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 0 1 3.15 0v1.5m-3.15 0 .075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 0 1 3.15 0V15M6.9 7.575a1.575 1.575 0 1 0-3.15 0v8.175a6.75 6.75 0 0 0 6.75 6.75h2.018a5.25 5.25 0 0 0 3.712-1.538l1.732-1.732a5.25 5.25 0 0 0 1.538-3.712l.003-2.024a.668.668 0 0 1 .198-.471 1.575 1.575 0 1 0-2.228-2.228 3.818 3.818 0 0 0-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0 1 16.35 15"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-semibold text-forest">Cuci Tangan</p>
+                    </div>
+
+                    <!-- Tanpa Pemutih -->
+                    <div class="p-4 rounded-2xl bg-white border border-sage-border/70 text-center space-y-2 shadow-2xs">
+                        <div class="w-10 h-10 rounded-full bg-sage text-forest flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636m12.728 12.728L5.636 5.636"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-semibold text-forest">Tanpa Pemutih</p>
+                    </div>
+
+                    <!-- Jemur Teduh -->
+                    <div class="p-4 rounded-2xl bg-white border border-sage-border/70 text-center space-y-2 shadow-2xs">
+                        <div class="w-10 h-10 rounded-full bg-sage text-forest flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-semibold text-forest">Jemur Teduh</p>
+                    </div>
+
+                    <!-- Setrika Suhu Rendah -->
+                    <div class="p-4 rounded-2xl bg-white border border-sage-border/70 text-center space-y-2 shadow-2xs">
+                        <div class="w-10 h-10 rounded-full bg-sage text-forest flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-semibold text-forest">Setrika Suhu Rendah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. AJAKAN BERGABUNG / NEWSLETTER -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto bg-forest text-white rounded-3xl p-8 sm:p-14 text-center shadow-xl relative overflow-hidden">
+            <!-- Dekorasi Lingkaran Lembut -->
+            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-forest-medium/40 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-forest-light/20 blur-2xl pointer-events-none"></div>
+
+            <div class="max-w-2xl mx-auto space-y-5 relative z-10">
+                <span class="text-xs font-bold tracking-[0.25em] text-sage-mint uppercase">Aura Inner Circle</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                    Jadilah yang Pertama Tahu Koleksi Terbaru Kami
+                </h2>
+                <p class="text-white/85 text-sm sm:text-base font-normal leading-relaxed">
+                    Daftarkan emailmu dan dapatkan potongan harga spesial untuk pesanan pertamamu di Aura Hijab.
+                </p>
+
+                <form id="newsletter-form" onsubmit="handleNewsletter(event)" class="pt-3 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                    <input 
+                        type="email" 
+                        id="newsletter-email"
+                        required
+                        placeholder="Masukkan alamat email Anda..." 
+                        class="flex-1 px-5 py-4 rounded-full bg-white text-forest placeholder:text-forest/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-mint transition"
+                    >
+                    <button 
+                        type="submit" 
+                        class="px-8 py-4 rounded-full bg-sage-mint text-forest font-bold text-sm tracking-wide hover:bg-white transition duration-300 whitespace-nowrap shadow-md"
+                    >
+                        Daftar Sekarang
+                    </button>
+                </form>
+
+                <!-- Pesan Sukses Newsletter -->
+                <div id="newsletter-feedback" class="hidden pt-3">
+                    <div class="inline-flex items-center gap-2 bg-white/15 border border-sage-mint/40 text-sage-mint px-5 py-2.5 rounded-full text-sm font-medium">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
+                        </svg>
+                        <span id="newsletter-feedback-text"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER (KONTAK & INFORMASI) -->
+    <footer id="kontak" class="bg-sage-soft border-t border-sage-border pt-16 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-sage-border">
+                
+                <!-- Kolom Brand & Deskripsi Singkat -->
+                <div class="md:col-span-6 space-y-4">
+                    <a href="#beranda" class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.22em] text-forest inline-flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-forest-medium inline-block"></span>
+                        AURA HIJAB
+                    </a>
+                    <p class="text-sm text-forest/80 leading-relaxed max-w-md">
+                        <strong class="font-bold text-forest">Aura Hijab</strong> menghadirkan inovasi <span class="italic">modest fashion</span> dan hijab modern dengan kualitas material terbaik untuk menemani setiap langkah wanita muslimah masa kini.
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <button onclick="openInfoModal('Hubungi Kami')" aria-label="Instagram Aura Hijab" class="p-2.5 rounded-full bg-white border border-sage-border text-forest hover:bg-forest hover:text-white transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                            </svg>
+                        </button>
+                        <button onclick="openInfoModal('Hubungi Kami')" aria-label="WhatsApp Aura Hijab" class="p-2.5 rounded-full bg-white border border-sage-border text-forest hover:bg-forest hover:text-white transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+                            </svg>
+                        </button>
+                        <button onclick="openInfoModal('Hubungi Kami')" aria-label="Email Aura Hijab" class="p-2.5 rounded-full bg-white border border-sage-border text-forest hover:bg-forest hover:text-white transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Tautan Cepat Interaktif -->
+                <div class="md:col-span-6 md:text-right flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-forest-medium">Tautan Cepat</h3>
+                        <div class="flex flex-wrap md:justify-end gap-x-3 gap-y-2 text-sm font-medium text-forest">
+                            <button onclick="openInfoModal('Kebijakan Pengembalian')" class="hover:text-forest-light transition underline-offset-4 hover:underline">Kebijakan Pengembalian</button>
+                            <span class="text-forest/30">|</span>
+                            <button onclick="openInfoModal('Panduan Ukuran')" class="hover:text-forest-light transition underline-offset-4 hover:underline">Panduan Ukuran</button>
+                            <span class="text-forest/30">|</span>
+                            <button onclick="openInfoModal('Cara Pemesanan')" class="hover:text-forest-light transition underline-offset-4 hover:underline">Cara Pemesanan</button>
+                            <span class="text-forest/30">|</span>
+                            <button onclick="openInfoModal('Hubungi Kami')" class="hover:text-forest-light transition underline-offset-4 hover:underline">Hubungi Kami</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-forest/70">
+                        Layanan Pelanggan: Senin – Sabtu (09.00 – 18.00 WIB)
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Hak Cipta -->
+            <div class="pt-8 text-center sm:flex sm:items-center sm:justify-between text-xs text-forest/75">
+                <p>© 2026 Aura Hijab. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p class="mt-2 sm:mt-0 font-serif italic text-sm text-forest-medium">Modern Modesty, Timeless Quality.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL QUICK-VIEW DETAIL PRODUK -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-forest/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sage-border">
+            <div class="relative h-64 bg-sage-soft">
+                <img id="modal-img" src="" alt="Preview Produk Aura Hijab" class="w-full h-full object-cover">
+                <button onclick="closeProductModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 p-2 rounded-full bg-white/95 text-forest hover:bg-sage shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold text-forest"></h3>
+                    <span id="modal-price" class="text-base font-bold text-forest-medium whitespace-nowrap"></span>
+                </div>
+                <p id="modal-desc" class="text-sm text-forest/80 leading-relaxed"></p>
+                
+                <!-- Pilihan Varian Warna Hijau / Putih / Netral -->
+                <div class="pt-2">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-forest-medium mb-2.5">Pilih Varian Warna:</span>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="selectSwatch(this, 'Emerald Forest')" class="swatch-btn w-7 h-7 rounded-full bg-[#1B4332] ring-2 ring-offset-2 ring-forest" title="Emerald Forest"></button>
+                        <button type="button" onclick="selectSwatch(this, 'Soft Sage')" class="swatch-btn w-7 h-7 rounded-full bg-[#95D5B2]" title="Soft Sage"></button>
+                        <button type="button" onclick="selectSwatch(this, 'Pure Ivory White')" class="swatch-btn w-7 h-7 rounded-full bg-[#F8F9FA] border border-gray-300" title="Pure Ivory White"></button>
+                        <button type="button" onclick="selectSwatch(this, 'Warm Oat Neutral')" class="swatch-btn w-7 h-7 rounded-full bg-[#E6CCB2]" title="Warm Oat Neutral"></button>
+                        <span id="selected-color-label" class="text-xs font-medium text-forest ml-1">Emerald Forest</span>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="addToCartFromModal()" class="w-full py-3.5 px-6 rounded-full bg-forest text-white text-sm font-semibold hover:bg-forest-medium transition shadow-md">
+                        + Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INFORMASI TAUTAN CEPAT -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden bg-forest/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-sage-border space-y-4">
+            <div class="flex items-center justify-between border-b border-sage-border pb-3">
+                <h3 id="info-modal-title" class="font-serif text-2xl font-bold text-forest"></h3>
+                <button onclick="closeInfoModal()" aria-label="Tutup Informasi" class="p-1.5 rounded-full hover:bg-sage text-forest">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="info-modal-body" class="text-sm text-forest/85 leading-relaxed space-y-2.5"></div>
+            <div class="pt-3 text-right">
+                <button onclick="closeInfoModal()" class="px-6 py-2.5 rounded-full bg-forest text-white text-xs font-semibold hover:bg-forest-medium transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER KERANJANG BELANJA INTERAKTIF -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-forest/50 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-sage-border">
+                    <h3 class="font-serif text-2xl font-bold text-forest">Keranjang Belanja</h3>
+                    <button onclick="toggleCart()" aria-label="Tutup Keranjang" class="p-2 rounded-full hover:bg-sage text-forest">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="cart-items" class="py-6 space-y-3.5 max-h-[58vh] overflow-y-auto">
+                    <p class="text-sm text-forest/60 text-center py-12">Keranjang belanjamu masih kosong.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-sage-border pt-4 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-forest/70">Pengiriman Pertama</span>
+                        <span class="font-semibold text-forest-medium">Gratis Ongkir</span>
+                    </div>
+                    <div class="flex items-center justify-between text-base font-bold text-forest pt-1">
+                        <span>Total Estimasi</span>
+                        <span id="cart-total">Rp 0</span>
+                    </div>
+                </div>
+                <button onclick="checkoutDemo()" class="w-full py-3.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-forest-medium transition shadow-md">
+                    Checkout Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI ELEGAN -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-forest text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm flex items-center gap-2.5 border border-sage-mint/40">
+        <svg class="w-4 h-4 text-sage-mint flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
+        </svg>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- VANILLA JAVASCRIPT RINGAN -->
+    <script>
+        let cart = [];
+        let currentModalProduct = null;
+        let selectedColor = 'Emerald Forest';
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        // Tambah Cepat ke Keranjang dari Card Produk
+        function quickAddToCart(title, numericPrice, defaultColor) {
+            cart.push({
+                title: title,
+                price: numericPrice,
+                color: defaultColor
+            });
+            updateCartUI();
+            showToast(`${title} (${defaultColor}) ditambahkan ke keranjang.`);
+        }
+
+        // Modal Quick-View Detail Produk
+        function openProductModal(title, formattedPrice, numericPrice, desc, img) {
+            currentModalProduct = { title, formattedPrice, numericPrice };
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-price').textContent = formattedPrice;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-img').src = img;
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function selectSwatch(btn, colorName) {
+            selectedColor = colorName;
+            document.getElementById('selected-color-label').textContent = colorName;
+            document.querySelectorAll('.swatch-btn').forEach(el => {
+                el.classList.remove('ring-2', 'ring-offset-2', 'ring-forest');
+            });
+            btn.classList.add('ring-2', 'ring-offset-2', 'ring-forest');
+        }
+
+        function addToCartFromModal() {
+            if (!currentModalProduct) return;
+            cart.push({
+                title: currentModalProduct.title,
+                price: currentModalProduct.numericPrice,
+                color: selectedColor
+            });
+            updateCartUI();
+            closeProductModal();
+            showToast(`${currentModalProduct.title} (${selectedColor}) ditambahkan ke keranjang.`);
+        }
+
+        // Update Tampilan Keranjang Belanja
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            badge.textContent = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-sm text-forest/60 text-center py-12">Keranjang belanjamu masih kosong.</p>';
+                totalEl.textContent = 'Rp 0';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                return `
+                    <div class="flex items-center justify-between bg-sage-soft p-4 rounded-2xl border border-sage-border/70">
+                        <div class="pr-2">
+                            <p class="font-serif text-base font-bold text-forest">${item.title}</p>
+                            <p class="text-xs text-forest/75 mt-0.5">Warna: ${item.color} • <span class="font-semibold">${formatRupiah(item.price)}</span></p>
+                        </div>
+                        <button onclick="removeCartItem(${idx})" class="text-xs font-semibold text-forest-medium hover:text-forest px-2.5 py-1.5 rounded-lg hover:bg-sage transition">
+                            Hapus
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatRupiah(total);
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function checkoutDemo() {
+            if (cart.length === 0) {
+                showToast('Silakan pilih koleksi Aura Hijab terlebih dahulu.');
+                return;
+            }
+            toggleCart();
+            showToast('Pesanan siap diproses! Nikmati Gratis Ongkir untuk pembelian pertamamu.');
+        }
+
+        // Form Newsletter
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const feedback = document.getElementById('newsletter-feedback');
+            const feedbackText = document.getElementById('newsletter-feedback-text');
+            if (emailInput.value.trim() !== '') {
+                feedbackText.textContent = `Terima kasih! Kode voucher spesial telah dikirim ke ${emailInput.value}.`;
+                feedback.classList.remove('hidden');
+                emailInput.value = '';
+            }
+        }
+
+        // Modal Informasi Tautan Cepat Footer
+        const infoContent = {
+            'Kebijakan Pengembalian': '<p><strong>Aura Hijab</strong> memberikan garansi penukaran produk maksimal 7 hari setelah pesanan diterima apabila terdapat ketidaksesuaian atau cacat produksi, dengan syarat hangtag masih terpasang dan produk belum dicuci.</p>',
+            'Panduan Ukuran': '<p><strong>Hijab Segi Empat (Signature Voal):</strong> 115 cm × 115 cm<br><strong>Pashmina Premium:</strong> 180 cm × 75 cm<br><strong>Modest Wear & Busana Muslim:</strong><br>• S: Lingkar Dada 96 cm | Panjang 135 cm<br>• M: Lingkar Dada 100 cm | Panjang 138 cm<br>• L: Lingkar Dada 106 cm | Panjang 140 cm<br>• XL: Lingkar Dada 112 cm | Panjang 142 cm</p>',
+            'Cara Pemesanan': '<p>1. Pilih koleksi hijab atau busana muslim favoritmu.<br>2. Klik <strong>Lihat Detail</strong> untuk memilih varian warna atau klik <strong>+ Keranjang</strong>.<br>3. Buka ikon keranjang di pojok kanan atas dan klik <strong>Checkout Sekarang</strong> untuk menikmati Gratis Ongkir pertama.</p>',
+            'Hubungi Kami': '<p><strong>WhatsApp Official:</strong> +62 812-8899-2026<br><strong>Email Layanan:</strong> halo@aurahijab.id<br><strong>Instagram:</strong> @aurahijab.official<br><strong>Studio:</strong> Jakarta Selatan, Indonesia</p>'
+        };
+
+        function openInfoModal(title) {
+            document.getElementById('info-modal-title').textContent = title;
+            document.getElementById('info-modal-body').innerHTML = infoContent[title] || '';
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
